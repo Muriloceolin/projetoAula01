@@ -28,6 +28,11 @@
             android:exported="false"
             android:label="@string/title_activity_second_screen"
             android:theme="@style/Theme.ProjetoTesteAulaMurilo02" />
+        <activity
+            android:name=".SecondScreenComposeActivity"
+            android:exported="false"
+            android:label="@string/title_activity_second_screen"
+            android:theme="@style/Theme.ProjetoTesteAulaMurilo02" />
     </application>
 
 </manifest>

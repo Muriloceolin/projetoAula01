@@ -1,5 +1,6 @@
 package com.testeaula.projetotesteaulamurilo02
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -9,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 class FirstScreenComposeActivity : ComponentActivity() {
@@ -30,6 +32,7 @@ class FirstScreenComposeActivity : ComponentActivity() {
 @Composable
 fun FirstScreenCompose() {
     var textoDigitado by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -53,10 +56,15 @@ fun FirstScreenCompose() {
         Button(
             onClick = {
                 Log.d("FirstScreenComposeActivity", "Texto digitado: $textoDigitado")
+                
+                // Criar Intent para navegar para a segunda tela
+                val intent = Intent(context, SecondScreenComposeActivity::class.java)
+                intent.putExtra(SecondScreenComposeActivity.EXTRA_TEXTO_DIGITADO, textoDigitado)
+                context.startActivity(intent)
             },
             modifier = Modifier.padding(top = 8.dp)
         ) {
-            Text("Feito")
+            Text("Ir para Próxima Tela")
         }
     }
 }
