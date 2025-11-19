@@ -1,15 +1,22 @@
 package com.testeaula.projetotesteaulamurilo02
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.MediaStore
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 
 class SecondScreenComposeActivity : ComponentActivity() {
     companion object {
@@ -27,7 +34,10 @@ class SecondScreenComposeActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    SecondScreenCompose(textoRecebido = textoRecebido)
+                    SecondScreenCompose(
+                        textoRecebido = textoRecebido,
+                        activity = this@SecondScreenComposeActivity
+                    )
                 }
             }
         }
@@ -35,7 +45,33 @@ class SecondScreenComposeActivity : ComponentActivity() {
 }
 
 @Composable
-fun SecondScreenCompose(textoRecebido: String) {
+fun SecondScreenCompose(
+    textoRecebido: String,
+    activity: ComponentActivity
+) {
+    val context = LocalContext.current
+    
+    // Estado para controlar se a permissão foi concedida
+    var hasCameraPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        )
+    }
+    
+    // Launcher para solicitar permissão
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        hasCameraPermission = isGranted
+        if (isGranted) {
+            // Permissão concedida, abrir câmera
+            openCamera(activity)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -73,15 +109,27 @@ fun SecondScreenCompose(textoRecebido: String) {
             }
         }
 
-        // Botão para abrir câmera (será implementado depois)
+        // Botão para abrir câmera
         Button(
             onClick = {
-
+                if (hasCameraPermission) {
+                    openCamera(activity)
+                } else {
+                    // Solicitar permissão
+                    permissionLauncher.launch(Manifest.permission.CAMERA)
+                }
             },
             modifier = Modifier.padding(top = 8.dp)
         ) {
             Text("Abrir Câmera")
         }
+    }
+}
+
+private fun openCamera(activity: ComponentActivity) {
+    val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+    if (intent.resolveActivity(activity.packageManager) != null) {
+        activity.startActivity(intent)
     }
 }
 
