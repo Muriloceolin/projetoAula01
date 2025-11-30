@@ -63,5 +63,5 @@ fun ARScreenWithPermission(viewModel: ARThrowViewModel) {
 
     // Ir direto para a tela AR (sem tela de status)
     // A verificação de ARCore será feita internamente pelo ARSceneView
-    MyArObjectScene(viewModel = viewModel)
+    MyArObjectScene()
 }
