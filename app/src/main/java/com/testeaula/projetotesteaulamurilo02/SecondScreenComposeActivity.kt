@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.provider.MediaStore
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -67,8 +66,8 @@ fun SecondScreenCompose(
     ) { isGranted ->
         hasCameraPermission = isGranted
         if (isGranted) {
-            // Permissão concedida, abrir câmera
-            openCamera(activity)
+            // Permissão concedida, abrir AR
+            openARActivity(activity)
         }
     }
 
@@ -109,11 +108,11 @@ fun SecondScreenCompose(
             }
         }
 
-        // Botão para abrir câmera
+        // Botão para abrir AR (câmera com modelo 3D)
         Button(
             onClick = {
                 if (hasCameraPermission) {
-                    openCamera(activity)
+                    openARActivity(activity)
                 } else {
                     // Solicitar permissão
                     permissionLauncher.launch(Manifest.permission.CAMERA)
@@ -121,15 +120,14 @@ fun SecondScreenCompose(
             },
             modifier = Modifier.padding(top = 8.dp)
         ) {
-            Text("Abrir Câmera")
+            Text("Abrir AR")
         }
     }
 }
 
-private fun openCamera(activity: ComponentActivity) {
-    val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-    if (intent.resolveActivity(activity.packageManager) != null) {
-        activity.startActivity(intent)
-    }
+private fun openARActivity(activity: ComponentActivity) {
+    // Abrir MainActivity que contém o MyArObjectScene (tela AR atual)
+    val intent = Intent(activity, MainActivity::class.java)
+    activity.startActivity(intent)
 }
 

@@ -57,7 +57,19 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
+
+
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     
+    // ARCore e SceneView (biblioteca moderna e simplificada para AR)
+    // O SceneView já funciona com Compose através do AndroidView (como em ARThrowScreen.kt)
+    // NOTA: androidx.compose.ar não existe - use SceneView com AndroidView
+    implementation("com.google.ar:core:1.41.0")
+    implementation("io.github.sceneview:arsceneview:2.3.0")
+    implementation("io.github.sceneview:sceneview:2.3.0")
+
+
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

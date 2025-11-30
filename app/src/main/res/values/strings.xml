@@ -3,4 +3,5 @@
     <string name="title_activity_first_screen">Primeira Tela</string>
     <string name="title_activity_second_screen">Segunda Tela</string>
     <string name="title_activity_first_screen_compose">Primeira Tela (Compose)</string>
+    <string name="title_activity_ar_game">Jogo AR - Arremesso</string>
 </resources>
