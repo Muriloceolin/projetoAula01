@@ -1,63 +1,11 @@
 package com.testeaula.projetotesteaulamurilo02
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 
 class FirstScreenComposeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            MaterialTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    FirstScreenCompose()
-                }
-            }
-        }
+        // TODO: Implementar setContent com MaterialTheme e tela Compose
     }
 }
-
-@Composable
-fun FirstScreenCompose() {
-    var textoDigitado by remember { mutableStateOf("") }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        // Input de Texto
-        OutlinedTextField(
-            value = textoDigitado,
-            onValueChange = { textoDigitado = it },
-            label = { Text("Digite seu texto aqui") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 24.dp),
-            singleLine = true
-        )
-
-        // Botão para navegar
-        Button(
-            onClick = {
-                Log.d("FirstScreenComposeActivity", "Texto digitado: $textoDigitado")
-            },
-            modifier = Modifier.padding(top = 8.dp)
-        ) {
-            Text("Feito")
-        }
-    }
-}
-
